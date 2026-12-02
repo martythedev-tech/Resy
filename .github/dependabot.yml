@@ -6,6 +6,10 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    groups:
+      frontend-npm:
+        patterns: ["*"]
+        update-types: [minor, patch]
     ignore:
       - dependency-name: vite
         update-types:
@@ -34,6 +38,10 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    groups:
+      server-npm:
+        patterns: ["*"]
+        update-types: [minor, patch]
     ignore:
       - dependency-name: express
         update-types:
