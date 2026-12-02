@@ -2,6 +2,13 @@
 
 All notable public changes to Resy are documented here.
 
+## 3.0.7 - 2026-12-02
+
+- Updated LDAPts to 9.3.6, React Router DOM to 7.18.7, and Lucide React to 1.84.0.
+- Updated ESLint, TypeScript-ESLint, and server Node.js type definitions. Patched the transitive development dependency cross-spawn.
+- Run the required CodeQL check on pull requests and group routine Dependabot npm updates by lockfile.
+- No database migration or configuration change is required from `v3.0.6`.
+
 ## 3.0.6 - 2026-11-24
 
 - Updated Express Rate Limit to 8.7.5, including safer configuration handling that ignores inherited `Object.prototype` properties.
