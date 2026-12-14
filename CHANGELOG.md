@@ -2,6 +2,14 @@
 
 All notable public changes to Resy are documented here.
 
+## 3.0.8 - 2026-12-14
+
+- Updated the web and API container builds and the API runtime to the Node.js 24.24.0 security release.
+- Updated Nodemailer to 10.6.7, which includes security fixes for mail address parsing.
+- Updated Lucide React to 1.87.0 and the transitive development dependency Minimatch to 11.0.10.
+- Clarified the legacy-to-v3 migration procedure for copying persistent volumes and rolling back.
+- Upgrading from `v3.0.7` requires no database migration or configuration change.
+
 ## 3.0.7 - 2026-12-02
 
 - Updated LDAPts to 9.3.6, React Router DOM to 7.18.7, and Lucide React to 1.84.0.

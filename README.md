@@ -4,7 +4,7 @@ Resy is a full-stack conference room booking application with calendar schedulin
 
 ## Current Release
 
-The current supported release is [`v3.0.7`](https://github.com/martythedev-tech/Resy/releases/tag/v3.0.7). It updates reviewed web, API, and development dependencies, including updated routing and directory dependencies and a patched development toolchain, and does not require a database migration or configuration change from `v3.0.6`.
+The current supported release is [`v3.0.8`](https://github.com/martythedev-tech/Resy/releases/tag/v3.0.8). It updates the container builds and API runtime to Node.js 24.24.0 and the API mail library to Nodemailer 10.6.7. Upgrading from `v3.0.7` requires no database migration or configuration change.
 
 ## Features
 
@@ -61,7 +61,7 @@ RESY_WEB_PORT=13000 RESY_API_PORT=15000 docker compose up -d --build
 
 For registry-based deployments using versioned `resy-web` and `resy-api` images, see [`docs/deployment.md`](docs/deployment.md) and [`docs/admin-docker-runbook.md`](docs/admin-docker-runbook.md). The deployment wrapper performs a fail-closed persistent-volume preflight before changing containers.
 
-Use immutable release tags such as `v3.0.7`; do not deploy the mutable `latest` tag to an environment that must support reliable rollback.
+Use immutable release tags such as `v3.0.8`; do not deploy the mutable `latest` tag to an environment that must support reliable rollback.
 
 Existing installations that used the earlier project identifiers should follow [`docs/migrating-to-v3.md`](docs/migrating-to-v3.md) before starting Resy v3.
 
