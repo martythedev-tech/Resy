@@ -55,15 +55,15 @@ The v3 Docker deployment expects `conference_rooms.db` in the data volume. If th
 
 ## Configure And Start v3
 
-Use the scripts and Compose file from the [v3.0.7 release](https://github.com/martythedev-tech/Resy/releases/tag/v3.0.7), or from the newer supported release you are deploying. Create a protected `.env.deploy` outside version control. The following values illustrate the required project, tag, and existing secret. Include the environment settings identified above.
+Use the scripts and Compose file from the [v3.0.8 release](https://github.com/martythedev-tech/Resy/releases/tag/v3.0.8), or from the newer supported release you are deploying. Create a protected `.env.deploy` outside version control. The following values illustrate the required project, tag, and existing secret. Include the environment settings identified above.
 
 ```dotenv
 COMPOSE_PROJECT_NAME=resy
-RESY_IMAGE_TAG=v3.0.7
+RESY_IMAGE_TAG=v3.0.8
 JWT_SECRET=<the-existing-secret>
 ```
 
-`v3.0.7` is the current supported v3 release. Use a newer immutable release tag if one is documented as supported when performing the migration.
+`v3.0.8` is the current supported v3 release. Use a newer immutable release tag if one is documented as supported when performing the migration.
 
 Check that the preflight reports the copied volume pair and the intended image tags. Then run the normal update path because the volumes already exist.
 
