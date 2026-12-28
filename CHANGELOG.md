@@ -8,6 +8,7 @@ All notable public changes to Resy are documented here.
 - Updated Nodemailer to 10.6.7, which includes security fixes for mail address parsing.
 - Updated Lucide React to 1.87.0 and the transitive development dependency Minimatch to 11.0.10.
 - Clarified the legacy-to-v3 migration procedure for copying persistent volumes and rolling back.
+- Published web and API images for Linux AMD64 and ARM64 and smoke-tested the published images on both architectures. Verified the source bundle, AMD64 image archives, and release checksums.
 - Upgrading from `v3.0.7` requires no database migration or configuration change.
 
 ## 3.0.7 - 2026-12-02

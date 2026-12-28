@@ -63,7 +63,7 @@ RESY_IMAGE_TAG=v3.0.8
 JWT_SECRET=<the-existing-secret>
 ```
 
-`v3.0.8` is the current supported v3 release. Use a newer immutable release tag if one is documented as supported when performing the migration.
+`v3.0.8` is the current supported v3 release. Upgrading an existing `v3.0.7` deployment requires no database migration or configuration change.
 
 Check that the preflight reports the copied volume pair and the intended image tags. Then run the normal update path because the volumes already exist.
 

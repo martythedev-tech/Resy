@@ -29,7 +29,7 @@ The default persistent volumes are `resy_resy_data` and `resy_resy_uploads`. The
 
 ## Update
 
-1. Record the active image names and digests.
+1. Record the active image names, digests, and API volume mounts. Verify the target images and release checksums. See [Verify a Published Release](deployment.md#verify-a-published-release).
 2. Create an online SQLite backup and copy the uploads volume, deployment environment, and Compose file into a protected recovery directory.
 3. Generate and verify a SHA-256 manifest for the recovery directory.
 4. Change only `RESY_IMAGE_TAG` in `.env.deploy`.
@@ -39,7 +39,7 @@ The default persistent volumes are `resy_resy_data` and `resy_resy_uploads`. The
 ./scripts/deploy-published.sh --env-file .env.deploy
 ```
 
-6. Complete the acceptance checks below, including a controlled restart.
+6. Confirm both containers are healthy. Restart the stack through its existing service manager, then repeat the health checks and compare the database and uploads with the recovery point.
 
 The preflight refuses an update if the expected volume pair is missing, incomplete, or inconsistent with the active API container.
 
@@ -58,7 +58,7 @@ docker compose --env-file .env.deploy -f docker-compose.deploy.yml logs --tail=2
 curl -fsS http://127.0.0.1:5000/api/health
 ```
 
-If `RESY_API_PORT` is overridden, use that host port for the health request.
+If `RESY_API_PORT` is overridden, use that host port for the direct health request. From a workstation, also load the configured web URL and request `/api/health` through it to verify the web proxy. Check the API port binding on the Docker host.
 
 Expected image names:
 
@@ -75,9 +75,11 @@ Expected image names:
 - Reports and CSV export work for authorized roles.
 - Email, webhook, and Directory integrations work if enabled.
 - SQLite integrity and foreign-key checks pass.
-- Record and upload counts match the pre-deployment baseline.
+- Existing records and uploaded files match the pre-deployment baseline. Account for new activity if the application remained in use during the update.
 - Running image repository digests match the verified release manifests.
 - Data remains present after a controlled stack restart.
+
+The repository's `scripts/smoke-api.py` can verify administrator sign-in and read-only API requests using an existing test account. Test the booking lifecycle and any enabled integrations with authorized test accounts.
 
 ## Directory Group Examples
 
