@@ -88,17 +88,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Create source bundle
+        shell: bash
         run: |
           mkdir -p release-assets
-          tar -czf "release-assets/resy-${IMAGE_TAG}-source.tar.gz" \
-            --exclude=.git \
-            --exclude=node_modules \
-            --exclude=server/node_modules \
-            --exclude=dist \
-            --exclude=server/dist \
-            --exclude=server/data \
-            --exclude=server/uploads \
-            -C . .
+          git archive --format=tar HEAD | gzip -n > "release-assets/resy-${IMAGE_TAG}-source.tar.gz"
 
       - name: Pull release images
         run: |

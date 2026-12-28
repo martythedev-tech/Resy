@@ -6,6 +6,8 @@ Resy is a full-stack conference room booking application with calendar schedulin
 
 The current supported release is [`v3.0.8`](https://github.com/martythedev-tech/Resy/releases/tag/v3.0.8). It updates the container builds and API runtime to Node.js 24.24.0 and the API mail library to Nodemailer 10.6.7. Upgrading from `v3.0.7` requires no database migration or configuration change.
 
+The release includes web and API images for Linux AMD64 and ARM64, plus a source bundle, downloadable AMD64 image archives, and SHA-256 checksums. See [Verify a Published Release](docs/deployment.md#verify-a-published-release).
+
 ## Features
 
 - JWT authentication and optional LDAP/Active Directory authentication

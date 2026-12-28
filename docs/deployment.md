@@ -109,7 +109,14 @@ cd "$verify_dir"
 sha256sum -c resy-v3.0.8-SHA256SUMS.txt
 ```
 
-Both image indexes should contain `linux/amd64` and `linux/arm64` manifests. Remove the temporary verification directory after validation.
+Both image indexes should contain `linux/amd64` and `linux/arm64` manifests. Compare the reported index digests with the verified `v3.0.8` values below.
+
+| Image | Index digest |
+| --- | --- |
+| `ghcr.io/martythedev-tech/resy-web:v3.0.8` | `sha256:893ef5fc52a0d623e1f14a22199701686ce00770c6cd3aff6b6fea16fe1d3b94` |
+| `ghcr.io/martythedev-tech/resy-api:v3.0.8` | `sha256:f617df0c658f4c1bd0ef71da21d41da22958d18bd6b04694973526802896548f` |
+
+The downloadable image archives contain Linux AMD64 images. On ARM64, pull the versioned images from GHCR. Remove the temporary verification directory after validation.
 
 ## Directory TLS
 
@@ -124,7 +131,9 @@ Pushing a tag matching `v*.*.*` runs `.github/workflows/publish-images.yml`. The
 - `resy-api-<tag>-linux-amd64-docker.tar.gz`
 - `resy-<tag>-SHA256SUMS.txt`
 
-Before approving a deployment, verify the checksums, take a database and uploads backup, confirm the resolved image tags, run migrations, check SQLite integrity, exercise authentication and booking flows, and verify persistence after a controlled restart.
+The workflow builds the source bundle from the tagged commit with `git archive`. To reproduce it locally, pipe `git archive --format=tar <tag>` through `gzip -n`. Generate the checksum manifest from the finished archives and verify the uploaded assets.
+
+Follow the [Docker update and acceptance procedure](admin-docker-runbook.md#update) when deploying a published release. Apply any database migrations required by that release.
 
 ## Release Build Metadata
 

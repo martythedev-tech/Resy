@@ -2,13 +2,13 @@
 
 Backend API for Resy.
 
-The current supported release is `v3.0.2`. See the repository [`CHANGELOG.md`](../CHANGELOG.md) for release details.
+The current supported API release is `v3.0.8`. It includes Nodemailer 10.6.7 and requires no database migration or configuration change when upgrading from `v3.0.7`. See the [changelog](../CHANGELOG.md).
 
 ## Runtime Support
 
 Node.js 24 is the canonical production and development runtime. Node.js 22.13.x and Node.js 26.x are also exercised by CI for source compatibility. The package engine range is deliberately bounded to `>=22.13 <23 || >=24 <25 || >=26 <27`; no support is implied for other or future major versions.
 
-Run `nvm use` from the repository root to select Node 24. When changing Node majors or architectures, discard the existing `node_modules` and run a clean install because `better-sqlite3` includes a native binding. Released API containers pin Node 24 and do not depend on the host's Node installation.
+Run `nvm use` from the repository root to select Node 24. When changing Node majors or architectures, discard the existing `node_modules` and run a clean install because `better-sqlite3` includes a native binding. The `v3.0.8` API image runs Node.js 24.24.0 on Linux AMD64 and ARM64. See the [deployment guide](../docs/deployment.md#published-images).
 
 ## Setup
 
@@ -42,6 +42,8 @@ npm run dev
 ## Health Endpoint
 
 - `GET /api/health`
+
+For a Docker deployment, check this endpoint through the public web URL and directly from the Docker host. The web proxy forwards `/api/` requests to the API container. The API host port binds to loopback by default.
 
 ## Admin Endpoints
 

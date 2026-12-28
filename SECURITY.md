@@ -6,10 +6,10 @@ Security fixes are provided for the latest released version of Resy.
 
 | Version | Supported |
 | --- | --- |
-| `3.0.2` | Yes |
-| `3.0.1` and earlier | No |
+| `3.0.8` | Yes |
+| `3.0.7` and earlier | No |
 
-Upgrade to [`v3.0.2`](https://github.com/martythedev-tech/Resy/releases/tag/v3.0.2) to receive the current runtime dependency fixes.
+Upgrade to receive the Node.js 24.24.0 and Nodemailer 10.6.7 security fixes. [Resy v3.0.8](https://github.com/martythedev-tech/Resy/releases/tag/v3.0.8)
 
 ## Reporting a vulnerability
 
