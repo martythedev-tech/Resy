@@ -64,7 +64,7 @@ Create an untracked `.env.deploy` file:
 
 ```dotenv
 COMPOSE_PROJECT_NAME=resy
-RESY_IMAGE_TAG=v3.0.8
+RESY_IMAGE_TAG=v3.0.9
 JWT_SECRET=<set-a-strong-random-secret>
 APP_BASE_URL=https://resy.example.com
 PUBLIC_APP_URL=https://resy.example.com
@@ -85,36 +85,31 @@ For an update or rollback, change only `RESY_IMAGE_TAG` to an immutable version 
 
 The wrapper validates the Compose configuration, immutable semantic-version tag, project identity, and volume pair before it pulls or recreates containers. A registry login is needed only if the selected package is private.
 
-`v3.0.8` is the current supported image tag. It includes security updates to Node.js and Nodemailer. Upgrading from `v3.0.7` requires no database migration or configuration change.
+`v3.0.9` is the current supported image tag. It includes security updates to LDAPts and Nodemailer. Upgrading from `v3.0.8` requires no database migration or configuration change.
 
 ## Verify A Published Release
 
 Inspect the release before deployment:
 
 ```bash
-gh release view v3.0.8 --repo martythedev-tech/Resy
-docker buildx imagetools inspect ghcr.io/martythedev-tech/resy-web:v3.0.8
-docker buildx imagetools inspect ghcr.io/martythedev-tech/resy-api:v3.0.8
+gh release view v3.0.9 --repo martythedev-tech/Resy
+docker buildx imagetools inspect ghcr.io/martythedev-tech/resy-web:v3.0.9
+docker buildx imagetools inspect ghcr.io/martythedev-tech/resy-api:v3.0.9
 ```
 
 Download the release assets into a temporary directory and validate their checksum manifest:
 
 ```bash
 verify_dir="$(mktemp -d)"
-gh release download v3.0.8 \
+gh release download v3.0.9 \
   --repo martythedev-tech/Resy \
   --dir "$verify_dir"
 
 cd "$verify_dir"
-sha256sum -c resy-v3.0.8-SHA256SUMS.txt
+sha256sum -c resy-v3.0.9-SHA256SUMS.txt
 ```
 
-Both image indexes should contain `linux/amd64` and `linux/arm64` manifests. Compare the reported index digests with the verified `v3.0.8` values below.
-
-| Image | Index digest |
-| --- | --- |
-| `ghcr.io/martythedev-tech/resy-web:v3.0.8` | `sha256:893ef5fc52a0d623e1f14a22199701686ce00770c6cd3aff6b6fea16fe1d3b94` |
-| `ghcr.io/martythedev-tech/resy-api:v3.0.8` | `sha256:f617df0c658f4c1bd0ef71da21d41da22958d18bd6b04694973526802896548f` |
+Both image indexes should contain `linux/amd64` and `linux/arm64` manifests. Record the reported index digests for deployment verification.
 
 The downloadable image archives contain Linux AMD64 images. On ARM64, pull the versioned images from GHCR. Remove the temporary verification directory after validation.
 
@@ -140,7 +135,7 @@ Follow the [Docker update and acceptance procedure](admin-docker-runbook.md#upda
 ```bash
 npm run build:release
 # or
-npm run build:release -- 3.0.8
+npm run build:release -- 3.0.9
 ```
 
 This sets `VITE_APP_VERSION`, `VITE_RELEASE_CHANNEL=release`, and a Git-based build identifier.
