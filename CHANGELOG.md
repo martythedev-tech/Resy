@@ -2,6 +2,14 @@
 
 All notable public changes to Resy are documented here.
 
+## 3.0.9 - 2026-12-29
+
+- Updated LDAPts to 9.3.11 for StartTLS fixes and Nodemailer to 11.4.1 for mail security fixes.
+- Updated Node Cron to 4.6.2, Express Rate Limit to 8.7.6, and the API's transitive Semver dependency to 7.8.6.
+- Updated Lucide React to 1.96.0, React Router DOM to 7.18.8, TypeScript ESLint to 8.77.0, ESLint to 10.17.0, and the server Node.js type definitions to 26.6.12.
+- Built the release source archive from the tagged Git tree.
+- Upgrading from `v3.0.8` requires no database migration or configuration change.
+
 ## 3.0.8 - 2026-12-14
 
 - Updated the web and API container builds and the API runtime to the Node.js 24.24.0 security release.

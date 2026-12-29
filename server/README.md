@@ -2,13 +2,13 @@
 
 Backend API for Resy.
 
-The current supported API release is `v3.0.8`. It includes Nodemailer 10.6.7 and requires no database migration or configuration change when upgrading from `v3.0.7`. See the [changelog](../CHANGELOG.md).
+The current supported API release is `v3.0.9`. It includes LDAPts 9.3.11 and Nodemailer 11.4.1 and requires no database migration or configuration change when upgrading from `v3.0.8`. See the [changelog](../CHANGELOG.md).
 
 ## Runtime Support
 
 Node.js 24 is the canonical production and development runtime. Node.js 22.13.x and Node.js 26.x are also exercised by CI for source compatibility. The package engine range is deliberately bounded to `>=22.13 <23 || >=24 <25 || >=26 <27`; no support is implied for other or future major versions.
 
-Run `nvm use` from the repository root to select Node 24. When changing Node majors or architectures, discard the existing `node_modules` and run a clean install because `better-sqlite3` includes a native binding. The `v3.0.8` API image runs Node.js 24.24.0 on Linux AMD64 and ARM64. See the [deployment guide](../docs/deployment.md#published-images).
+Run `nvm use` from the repository root to select Node 24. When changing Node majors or architectures, discard the existing `node_modules` and run a clean install because `better-sqlite3` includes a native binding. The `v3.0.9` API image runs Node.js 24.24.0 on Linux AMD64 and ARM64. See the [deployment guide](../docs/deployment.md#published-images).
 
 ## Setup
 

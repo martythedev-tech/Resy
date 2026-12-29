@@ -6,10 +6,10 @@ Security fixes are provided for the latest released version of Resy.
 
 | Version | Supported |
 | --- | --- |
-| `3.0.8` | Yes |
-| `3.0.7` and earlier | No |
+| `3.0.9` | Yes |
+| `3.0.8` and earlier | No |
 
-Upgrade to receive the Node.js 24.24.0 and Nodemailer 10.6.7 security fixes. [Resy v3.0.8](https://github.com/martythedev-tech/Resy/releases/tag/v3.0.8)
+Upgrade to receive the LDAPts 9.3.11 and Nodemailer 11.4.1 security fixes. [Resy v3.0.9](https://github.com/martythedev-tech/Resy/releases/tag/v3.0.9)
 
 ## Reporting a vulnerability
 
